@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoría AMI - Universidad de Valladolid</title>
+    <!-- Tailwind CSS (CDN para un solo archivo) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        /* Acordeones: Transiciones suaves */
+        .accordion-content {
+            transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, padding 0.4s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-content.open {
+            max-height: 800px;
+            opacity: 1;
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-icon.open {
+            transform: rotate(180deg);
+        }
+
+        /* Animación sutil de entrada */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilos activos para pestañas (Tabs) */
+        .tab-btn-active {
+            background-color: #eef2ff; /* bg-indigo-50 */
+            border-color: #c7d2fe; /* border-indigo-200 */
+            color: #4338ca; /* text-indigo-700 */
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            border-width: 2px;
+        }
+        .tab-btn-inactive {
+            background-color: #ffffff;
+            border-color: #e2e8f0;
+            color: #475569;
+            border-width: 1px;
+        }
+        .tab-btn-inactive:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800 selection:bg-indigo-200">
+
+    <!-- Encabezado / Navegación -->
+    <header id="main-header" class="fixed top-0 w-full z-50 transition-all duration-300 bg-transparent py-5">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="font-bold text-xl tracking-tighter text-indigo-900 flex items-center gap-2">
+                <i data-lucide="book-open" class="text-indigo-600"></i>
+                <span>AMI<span class="text-indigo-500 font-light">UVa</span></span>
+            </div>
+            <!-- Menú hamburguesa móvil -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-600 focus:outline-none">
+                <i data-lucide="menu"></i>
+            </button>
+            <!-- Menú Desktop -->
+            <nav class="hidden md:flex gap-6 font-medium text-sm text-slate-600 bg-white/80 backdrop-blur-md px-6 py-2 rounded-full shadow-sm border border-slate-100">
+                <a href="#justificacion" class="hover:text-indigo-600 transition-colors">Justificación</a>
+                <a href="#metodologia" class="hover:text-indigo-600 transition-colors">Metodología</a>
+                <a href="#resultados" class="hover:text-indigo-600 transition-colors">Resultados</a>
+                <a href="#conclusiones" class="hover:text-indigo-600 transition-colors">Conclusiones</a>
+            </nav>
+        </div>
+        <!-- Menú Móvil desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute top-full left-0 w-full border-t border-slate-100 flex flex-col">
+            <a href="#justificacion" class="px-6 py-4 border-b border-slate-50 text-slate-700 hover:bg-slate-50 mobile-link">Justificación</a>
+            <a href="#metodologia" class="px-6 py-4 border-b border-slate-50 text-slate-700 hover:bg-slate-50 mobile-link">Metodología</a>
+            <a href="#resultados" class="px-6 py-4 border-b border-slate-50 text-slate-700 hover:bg-slate-50 mobile-link">Resultados</a>
+            <a href="#conclusiones" class="px-6 py-4 text-slate-700 hover:bg-slate-50 mobile-link">Conclusiones</a>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="relative pt-40 pb-24 lg:pt-56 lg:pb-40 overflow-hidden bg-gradient-to-br from-indigo-900 via-blue-900 to-slate-900 text-white">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80')] opacity-10 bg-cover bg-center mix-blend-overlay"></div>
+        <div class="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-slate-900 to-transparent z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10 flex flex-col items-center text-center">
+            <div class="inline-block px-5 py-2 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-sm font-semibold mb-8 backdrop-blur-sm uppercase tracking-widest">
+                Universidad de Valladolid
+            </div>
+            <h1 class="text-6xl md:text-7xl lg:text-8xl xl:text-[7rem] font-black tracking-tighter leading-none mb-8">
+                La comunidad universitaria <br class="hidden md:block"/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-emerald-400 to-indigo-400">a examen.</span>
+            </h1>
+            <p class="text-lg md:text-xl lg:text-2xl text-slate-300 mb-12 leading-relaxed max-w-3xl font-light">
+                Un análisis profundo y multidimensional sobre el nivel de Alfabetización Mediática e Informacional (AMI) en la era de la desinformación.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#resultados" class="inline-flex px-10 py-4 bg-white text-indigo-900 hover:bg-indigo-50 font-bold text-lg rounded-full shadow-xl shadow-white/10 transition-all transform hover:-translate-y-1 items-center gap-2">
+                    Explorar resultados <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Justificación Teórica -->
+    <section id="justificacion" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">La justificación de la investigación</h2>
+                <p class="text-slate-600 text-lg">
+                    Comprender por qué la Alfabetización Mediática e Informacional ha pasado de ser una simple habilidad técnica a un pilar democrático fundamental.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div class="space-y-4" id="justificacion-accordion">
+                    
+                    <!-- Definición AMI -->
+                    <div class="border-l-4 border-indigo-600 bg-indigo-50/50 shadow-sm rounded-r-xl p-6 cursor-pointer transition-all duration-300 just-item" onclick="toggleJustificacion(0, this)">
+                        <h3 class="text-xl font-bold mb-2 text-indigo-900 flex justify-between items-center">
+                            ¿Qué es la Alfabetización Mediática e Informacional?
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-indigo-600 accordion-icon open"></i>
+                        </h3>
+                        <div class="accordion-content open text-slate-600 leading-relaxed mt-4">
+                            Según la UNESCO, la AMI (Alfabetización Mediática e Informacional) se define como una serie de conocimientos, habilidades y actitudes cruciales para el <strong>aprendizaje permanente</strong> y la <strong>participación democrática</strong>. Su objetivo principal es empoderar a la ciudadanía, promoviendo valores como la equidad educativa, la igualdad de género y la reducción de la brecha digital (Yanfang & Hamzah, 2025). Va mucho más allá del uso de ordenadores: implica un pensamiento crítico constante.
+                        </div>
+                    </div>
+
+                    <!-- Puntos adicionales -->
+                    <div class="border-l-4 border-slate-200 hover:border-indigo-300 hover:bg-slate-50 p-6 cursor-pointer transition-all duration-300 just-item" onclick="toggleJustificacion(1, this)">
+                        <h3 class="text-xl font-bold mb-2 text-slate-700 flex justify-between items-center">
+                            El paradigma comunicativo del siglo XXI
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 accordion-icon"></i>
+                        </h3>
+                        <div class="accordion-content text-slate-600 leading-relaxed">
+                            Nos encontramos ante una transformación social sin precedentes. La comunicación de masas y la tecnología actúan como catalizadores de crisis globales. Comprender esta dinámica bidireccional —donde los medios exacerban divisiones pero también crean resiliencia— es esencial para el ciudadano moderno.
+                        </div>
+                    </div>
+
+                    <div class="border-l-4 border-slate-200 hover:border-indigo-300 hover:bg-slate-50 p-6 cursor-pointer transition-all duration-300 just-item" onclick="toggleJustificacion(2, this)">
+                        <h3 class="text-xl font-bold mb-2 text-slate-700 flex justify-between items-center">
+                            Evolución histórica de la AMI
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 accordion-icon"></i>
+                        </h3>
+                        <div class="accordion-content text-slate-600 leading-relaxed">
+                            En 1974, Paul G. Zurkowski la definió como una herramienta meramente laboral. En los años 2000, plataformas como SIMILE y autores como Buckingham exigieron un giro radical: pasar de un enfoque 'tecnocentrista' (aprender a usar una herramienta) a uno profundamente 'crítico' (aprender SOBRE los medios, sus intenciones y sus lenguajes).
+                        </div>
+                    </div>
+
+                    <div class="border-l-4 border-slate-200 hover:border-indigo-300 hover:bg-slate-50 p-6 cursor-pointer transition-all duration-300 just-item" onclick="toggleJustificacion(3, this)">
+                        <h3 class="text-xl font-bold mb-2 text-slate-700 flex justify-between items-center">
+                            El gran vacío en el entorno universitario
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 accordion-icon"></i>
+                        </h3>
+                        <div class="accordion-content text-slate-600 leading-relaxed">
+                            A pesar de ser los máximos centros de producción de conocimiento, las universidades sufren un punto ciego. La AMI suele estar ausente en la legislación educativa y en los planes de estudio. Evaluar y auditar los niveles de sus comunidades de forma integral se vuelve un imperativo urgente.
+                        </div>
+                    </div>
+
+                </div>
+                
+                <!-- Imagen contextual -->
+                <div class="relative hidden lg:block sticky top-32">
+                    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Biblioteca universitaria abstracta" class="rounded-2xl shadow-2xl w-full object-cover h-[500px]" />
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl border border-slate-100 max-w-xs">
+                        <i data-lucide="book-marked" class="w-8 h-8 text-indigo-500 mb-3"></i>
+                        <p class="text-sm font-semibold text-slate-800">"No solo el aprendizaje con los medios, sino sobre los medios"</p>
+                        <p class="text-xs text-slate-500 mt-2">— David Buckingham (2003)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metodología Profunda -->
+    <section id="metodologia" class="py-20 lg:py-24 bg-slate-900 text-slate-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12 lg:mb-16">
+                <h2 class="text-3xl font-bold text-white mb-4">Metodología de la auditoría</h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+                    Un diseño cuantitativo, descriptivo y transversal que operacionaliza constructos abstractos en indicadores observables.
+                </p>
+            </div>
+
+            <!-- Navegación de Metodología -->
+            <div class="flex flex-col md:flex-row justify-center gap-3 md:gap-4 mb-8 lg:mb-12">
+                <button onclick="switchMethodTab('innovacion', this)" class="method-tab flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-all bg-indigo-500 text-white shadow-lg shadow-indigo-500/20">
+                    <i data-lucide="lightbulb" class="w-5 h-5"></i> Enfoque innovador
+                </button>
+                <button onclick="switchMethodTab('dimensiones', this)" class="method-tab flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-all bg-slate-800 text-slate-400 hover:bg-slate-700">
+                    <i data-lucide="globe" class="w-5 h-5"></i> Marcos de evaluación
+                </button>
+                <button onclick="switchMethodTab('cuestionario', this)" class="method-tab flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-all bg-slate-800 text-slate-400 hover:bg-slate-700">
+                    <i data-lucide="file-text" class="w-5 h-5"></i> El cuestionario
+                </button>
+            </div>
+
+            <!-- Contenedores de Pestañas Metodología -->
+            <div class="bg-slate-800 border border-slate-700 rounded-3xl p-6 lg:p-12 min-h-[400px]">
+                
+                <!-- Tab: Innovación -->
+                <div id="tab-innovacion" class="method-content fade-in block">
+                    <h3 class="text-2xl font-bold text-white mb-6">¿Por qué usar un cuestionario situacional?</h3>
+                    <div class="grid lg:grid-cols-2 gap-10">
+                        <div>
+                            <p class="text-slate-300 leading-relaxed mb-6">
+                                Evaluar competencias complejas como la AMI conlleva un alto riesgo de respuestas <strong>"socialmente deseadas"</strong>. Si preguntas directamente "¿Verificas las fuentes antes de compartir?", la inmensa mayoría responderá afirmativamente por presión normativa.
+                            </p>
+                            <div class="bg-indigo-900/30 border border-indigo-500/30 p-6 rounded-2xl">
+                                <h4 class="font-bold text-indigo-300 flex items-center gap-2 mb-3">
+                                    <i data-lucide="message-square" class="w-5 h-5"></i> Escenarios situacionales
+                                </h4>
+                                <p class="text-sm text-indigo-100">
+                                    En lugar de preguntas autorreferenciales, se diseñaron supuestos prácticos cotidianos (ej. organizar un viaje, recibir un correo sospechoso, discutir con un amigo). Se evalúa la competencia a partir de la <em>acción declarada</em> ante un contexto verosímil.
+                                </p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="bg-emerald-900/30 border border-emerald-500/30 p-6 rounded-2xl h-full">
+                                <h4 class="font-bold text-emerald-300 flex items-center gap-2 mb-3">
+                                    <i data-lucide="cpu" class="w-5 h-5"></i> Validación asistida por IA generativa
+                                </h4>
+                                <p class="text-sm text-emerald-100 mb-4">
+                                    Se incorporó inteligencia artificial (ChatGPT y Gemini Pro) como herramienta de apoyo metodológico estrictamente en la fase de diseño, para:
+                                </p>
+                                <ul class="space-y-3 text-sm text-emerald-100/80">
+                                    <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Analizar claridad y ambigüedades.</li>
+                                    <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Detectar solapamientos entre preguntas.</li>
+                                    <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Mitigar el riesgo de inducción en la redacción.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Dimensiones -->
+                <div id="tab-dimensiones" class="method-content hidden">
+                    <h3 class="text-2xl font-bold text-white mb-6">Los 5 pilares de la UNESCO</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Dim 1 -->
+                        <div class="bg-slate-700/50 border border-slate-600 p-6 rounded-2xl hover:border-red-400 transition-colors">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-red-500/20 text-red-400">
+                                <i data-lucide="search" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-white mb-2">Acceso a la información</h4>
+                            <p class="text-sm text-slate-400">Localizar, identificar fuentes adecuadas y adoptar estrategias de búsqueda activas.</p>
+                        </div>
+                        <!-- Dim 2 -->
+                        <div class="bg-slate-700/50 border border-slate-600 p-6 rounded-2xl hover:border-blue-400 transition-colors">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-blue-500/20 text-blue-400">
+                                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-white mb-2">Evaluación crítica</h4>
+                            <p class="text-sm text-slate-400">Analizar fiabilidad, contrastar fuentes y detectar sesgos y desinformación.</p>
+                        </div>
+                        <!-- Dim 3 -->
+                        <div class="bg-slate-700/50 border border-slate-600 p-6 rounded-2xl hover:border-emerald-400 transition-colors">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-emerald-500/20 text-emerald-400">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-white mb-2">Uso ético y efectivo</h4>
+                            <p class="text-sm text-slate-400">Responsabilidad, legalidad, respeto a la autoría (citas) y protección de datos.</p>
+                        </div>
+                        <!-- Dim 4 -->
+                        <div class="bg-slate-700/50 border border-slate-600 p-6 rounded-2xl hover:border-purple-400 transition-colors">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-purple-500/20 text-purple-400">
+                                <i data-lucide="globe" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-white mb-2">Conocimiento de medios</h4>
+                            <p class="text-sm text-slate-400">Lógicas de producción, algoritmos y dinámicas económicas editoriales.</p>
+                        </div>
+                        <!-- Dim 5 -->
+                        <div class="bg-slate-700/50 border border-slate-600 p-6 rounded-2xl hover:border-orange-400 transition-colors">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-orange-500/20 text-orange-400">
+                                <i data-lucide="monitor-play" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-white mb-2">Producción digital</h4>
+                            <p class="text-sm text-slate-400">Creación de contenidos, colaboración y adopción de soluciones creativas digitales.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Cuestionario -->
+                <div id="tab-cuestionario" class="method-content hidden">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Simulador del cuestionario</h3>
+                            <p class="text-slate-400">Ejemplos extraídos del formulario para estudiantes.</p>
+                        </div>
+                        <div class="flex gap-2" id="quiz-dots">
+                            <!-- Dots controlados por JS -->
+                        </div>
+                    </div>
+
+                    <!-- Contenedor del Quiz -->
+                    <div class="bg-white text-slate-800 p-6 lg:p-8 rounded-2xl shadow-xl" id="quiz-container">
+                        <!-- El contenido del quiz se inyecta por JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Resultados Profundos -->
+    <section id="resultados" class="py-20 lg:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Análisis profundo de resultados</h2>
+                <p class="text-slate-600 text-lg">
+                    La AMI no es homogénea. El análisis de varianza (ANOVA: F = 65.51; p < 0.001) confirma diferencias estadísticamente significativas que dibujan perfiles marcadamente distintos.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-10">
+                <!-- Navegación Vertical de Dimensiones -->
+                <div class="lg:w-1/3 flex flex-col gap-3">
+                    <button onclick="changeDimension(0, this)" class="dim-btn p-4 rounded-2xl flex items-center gap-4 text-left transition-all duration-300 bg-red-50 border-red-200 shadow-md border-2">
+                        <div class="p-3 rounded-xl bg-red-500 text-white icon-wrapper">
+                            <i data-lucide="search" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-slate-900 title-text">Acceso a la información</span>
+                            <span class="text-xs text-slate-500 mt-1 line-clamp-1">Estrategias y localización</span>
+                        </div>
+                    </button>
+                    
+                    <button onclick="changeDimension(1, this)" class="dim-btn p-4 rounded-2xl flex items-center gap-4 text-left transition-all duration-300 bg-white border-slate-200 border hover:bg-slate-100">
+                        <div class="p-3 rounded-xl bg-slate-100 text-slate-500 icon-wrapper">
+                            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-slate-700 title-text">Evaluación crítica</span>
+                            <span class="text-xs text-slate-500 mt-1 line-clamp-1">Fiabilidad y desinformación</span>
+                        </div>
+                    </button>
+
+                    <button onclick="changeDimension(2, this)" class="dim-btn p-4 rounded-2xl flex items-center gap-4 text-left transition-all duration-300 bg-white border-slate-200 border hover:bg-slate-100">
+                        <div class="p-3 rounded-xl bg-slate-100 text-slate-500 icon-wrapper">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-slate-700 title-text">Uso ético y efectivo</span>
+                            <span class="text-xs text-slate-500 mt-1 line-clamp-1">Citas, privacidad y RGPD</span>
+                        </div>
+                    </button>
+
+                    <button onclick="changeDimension(3, this)" class="dim-btn p-4 rounded-2xl flex items-center gap-4 text-left transition-all duration-300 bg-white border-slate-200 border hover:bg-slate-100">
+                        <div class="p-3 rounded-xl bg-slate-100 text-slate-500 icon-wrapper">
+                            <i data-lucide="globe" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-slate-700 title-text">Conocimiento de medios</span>
+                            <span class="text-xs text-slate-500 mt-1 line-clamp-1">Algoritmos e industria</span>
+                        </div>
+                    </button>
+
+                    <button onclick="changeDimension(4, this)" class="dim-btn p-4 rounded-2xl flex items-center gap-4 text-left transition-all duration-300 bg-white border-slate-200 border hover:bg-slate-100">
+                        <div class="p-3 rounded-xl bg-slate-100 text-slate-500 icon-wrapper">
+                            <i data-lucide="monitor-play" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-slate-700 title-text">Producción digital</span>
+                            <span class="text-xs text-slate-500 mt-1 line-clamp-1">Creación y herramientas</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Contenido Dinámico de la Dimensión -->
+                <div class="lg:w-2/3">
+                    <div class="bg-white border border-slate-200 rounded-3xl p-6 lg:p-12 shadow-sm min-h-[500px] flex flex-col" id="dimension-detail-container">
+                        <!-- El contenido se inyecta vía JS para facilitar las gráficas CSS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Factor Formación -->
+    <section class="py-20 lg:py-24 bg-indigo-600 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80')] opacity-10 bg-cover bg-center mix-blend-overlay"></div>
+        <div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
+            <i data-lucide="graduation-cap" class="w-16 h-16 mx-auto text-indigo-200 mb-6"></i>
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">El factor determinante: la formación</h2>
+            <p class="text-lg md:text-xl text-indigo-100 leading-relaxed mb-12 max-w-3xl mx-auto">
+                La investigación demostró que la formación previa en AMI es el <strong>factor explicativo más consistente</strong> transversal a todas las dimensiones y colectivos, desmitificando el concepto de "nativos digitales".
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-6 text-left">
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 hover:bg-white/15 transition-colors">
+                    <h3 class="text-xl font-bold mb-3 text-indigo-50">En estudiantes</h3>
+                    <p class="text-indigo-100 text-sm leading-relaxed">
+                        Quienes recibieron formación superan consistentemente a los que no. Estar inmerso en la tecnología no equivale automáticamente a poseer competencia crítica informativa.
+                    </p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 hover:bg-white/15 transition-colors">
+                    <h3 class="text-xl font-bold mb-3 text-indigo-50">En PDI</h3>
+                    <p class="text-indigo-100 text-sm leading-relaxed">
+                        Aunque parten de una nota base alta, la formación refuerza notablemente su aplicación consciente y ética en entornos digitales mucho más complejos y novedosos.
+                    </p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 hover:bg-white/15 transition-colors relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-16 h-16 bg-emerald-500 rounded-full blur-2xl opacity-50"></div>
+                    <h3 class="text-xl font-bold mb-3 text-indigo-50">Efecto compensador</h3>
+                    <p class="text-indigo-100 text-sm leading-relaxed">
+                        El efecto más drástico se da en el PTGAS. Recibir formación eleva su competencia digital casi <strong>8 puntos</strong> sobre 100, cerrando drásticamente la brecha con el área docente.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusiones (Acordeones finales) -->
+    <section id="conclusiones" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12 lg:mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Conclusiones e implicaciones prácticas</h2>
+                <p class="text-slate-600 text-lg">Pasos críticos para consolidar a la universidad como espacio de resiliencia frente a la desinformación en el siglo XXI.</p>
+            </div>
+
+            <div class="space-y-4" id="conclusiones-accordion">
+                <!-- Se inyecta por JS para simplificar el HTML repetitivo -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-center">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col items-center">
+            <i data-lucide="book-open" class="w-8 h-8 text-slate-600 mb-6"></i>
+            <p class="mb-2 max-w-2xl">Basado en el manuscrito original: <em>"La comunidad universitaria a examen: Alfabetización Mediática e Informacional en la Universidad de Valladolid"</em>.</p>
+            <p class="text-sm opacity-60">Diseño web interactivo optimizado para divulgación de datos de investigación académica (2026).</p>
+        </div>
+    </footer>
+
+    <!-- Scripts (Lógica de interacciones y datos) -->
+    <script>
+        // --- 1. Inicialización de Iconos Lucide ---
+        lucide.createIcons();
+
+        // --- 2. Scroll Header & Menu Movil ---
+        const header = document.getElementById('main-header');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 50) {
+                header.classList.add('bg-white', 'shadow-md', 'py-3');
+                header.classList.remove('bg-transparent', 'py-5');
+            } else {
+                header.classList.add('bg-transparent', 'py-5');
+                header.classList.remove('bg-white', 'shadow-md', 'py-3');
+            }
+        });
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // --- 3. Acordeón Justificación ---
+        function toggleJustificacion(index, element) {
+            const allItems = document.querySelectorAll('.just-item');
+            allItems.forEach((item, i) => {
+                const content = item.querySelector('.accordion-content');
+                const icon = item.querySelector('.accordion-icon');
+                const title = item.querySelector('h3');
+                
+                if (i === index) {
+                    // Toggle current
+                    if(content.classList.contains('open')) {
+                        content.classList.remove('open');
+                        icon.classList.remove('open');
+                        item.classList.remove('border-indigo-600', 'bg-indigo-50/50', 'shadow-sm', 'rounded-r-xl');
+                        title.classList.replace('text-indigo-900', 'text-slate-700');
+                        icon.classList.replace('text-indigo-600', 'text-slate-400');
+                    } else {
+                        content.classList.add('open');
+                        icon.classList.add('open');
+                        item.classList.add('border-indigo-600', 'bg-indigo-50/50', 'shadow-sm', 'rounded-r-xl');
+                        title.classList.replace('text-slate-700', 'text-indigo-900');
+                        icon.classList.replace('text-slate-400', 'text-indigo-600');
+                    }
+                } else {
+                    // Close others
+                    content.classList.remove('open');
+                    icon.classList.remove('open');
+                    item.classList.remove('border-indigo-600', 'bg-indigo-50/50', 'shadow-sm', 'rounded-r-xl');
+                    title.classList.replace('text-indigo-900', 'text-slate-700');
+                    icon.classList.replace('text-indigo-600', 'text-slate-400');
+                }
+            });
+        }
+
+        // --- 4. Tabs de Metodología ---
+        function switchMethodTab(tabId, btnElement) {
+            // Update Buttons
+            const buttons = document.querySelectorAll('.method-tab');
+            buttons.forEach(btn => {
+                btn.className = "method-tab flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-all bg-slate-800 text-slate-400 hover:bg-slate-700";
+            });
+            btnElement.className = "method-tab flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-all bg-indigo-500 text-white shadow-lg shadow-indigo-500/20";
+
+            // Update Content
+            const contents = document.querySelectorAll('.method-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('block');
+        }
+
+        // --- 5. Simulador de Quiz ---
+        const quizData = [
+            {
+                dim: "Evaluación crítica",
+                question: "Estás planificando un viaje a una ciudad desconocida y necesitas decidir el mejor lugar para alojarte. ¿Qué haces primero?",
+                options: [
+                    "Pregunto únicamente a amigos o familiares y me baso en sus recomendaciones.",
+                    "Verifico información oficial (pág. del hotel/turismo) y la contrasto con reseñas.",
+                    "Tomo una decisión impulsiva sin buscar información adicional.",
+                    "Leo una sola reseña o recomendación en el primer sitio web que encuentro."
+                ]
+            },
+            {
+                dim: "Uso ético de la información",
+                question: "Estás organizando un evento y necesitas recopilar información personal (nombres, correos). ¿Cómo manejas la legalidad?",
+                options: [
+                    "Recojo los datos sin preocuparme, ya que los usaré solo para el evento.",
+                    "Informo de forma general sobre el uso, pero no registro consentimiento formal.",
+                    "Solicito el consentimiento verbal, pero no guardo registros del proceso.",
+                    "Establezco un sistema de consentimiento explícito, claro y registrado según el RGPD."
+                ]
+            },
+            {
+                dim: "Conocimiento de medios",
+                question: "Un amigo te comenta que decidió no vacunarse por noticias sobre efectos secundarios ocultos. Tú leíste datos en contra. ¿Cómo respondes?",
+                options: [
+                    "Le digo que seguramente tiene razón, los medios ocultan la verdad.",
+                    "Le comparto la noticia que leí con datos diferentes para mostrar otro punto.",
+                    "Le pido que me muestre sus noticias para analizarlas críticamente juntos.",
+                    "Le explico que los medios reflejan perspectivas diferentes según sus intereses."
+                ]
+            }
+        ];
+
+        let currentQuiz = 0;
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            const dotsContainer = document.getElementById('quiz-dots');
+            const data = quizData[currentQuiz];
+
+            // Render Dots
+            dotsContainer.innerHTML = quizData.map((_, idx) => `
+                <button onclick="currentQuiz=${idx}; renderQuiz();" 
+                        class="w-3 h-3 rounded-full transition-all ${idx === currentQuiz ? 'bg-indigo-400 scale-125' : 'bg-slate-300 hover:bg-slate-400'}">
+                </button>
+            `).join('');
+
+            // Render Content
+            container.innerHTML = `
+                <div class="fade-in">
+                    <div class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold mb-4 uppercase tracking-wider">
+                        ${data.dim}
+                    </div>
+                    <h4 class="text-lg md:text-xl font-medium mb-6 leading-relaxed">
+                        ${data.question}
+                    </h4>
+                    <div class="space-y-3">
+                        ${data.options.map(opt => `
+                            <div class="flex items-start gap-3 md:gap-4 p-3 md:p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer group">
+                                <div class="w-5 h-5 rounded-full border border-slate-400 flex-shrink-0 mt-0.5 group-hover:border-indigo-500"></div>
+                                <span class="text-slate-600 text-sm md:text-base">${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        renderQuiz();
+
+        // --- 6. Resultados y Dimensiones ---
+        const dimensionsData = [
+            {
+                title: "Acceso a la información", icon: "search",
+                finding: "Constituye uno de los principales ejes de diferenciación. Es la dimensión más débil a nivel estructural. Sorprendentemente, el PTGAS presenta las mejores estrategias de acceso, superando al PDI y, por amplio margen, a los estudiantes.",
+                scores: { pdi: 51.24, est: 48.36, ptgas: 53.53 },
+                theme: { base: 'red', light: 'bg-red-50', border: 'border-red-200', text: 'text-red-800' },
+                detail: "Evalúa si el usuario sabe dónde buscar en la web (ej. bases de datos científicas vs. Wikipedia) y cómo logra sortear obstáculos lógicos de acceso informacional."
+            },
+            {
+                title: "Evaluación crítica", icon: "alert-triangle",
+                finding: "Competencia relativamente extendida. No hay una separación tan tajante entre colectivos. El PDI lidera ligeramente, y se constata que a mayor edad en estudiantes, menor uso de estrategias de contraste activo.",
+                scores: { pdi: 78.35, est: 76.86, ptgas: 70.46 },
+                theme: { base: 'blue', light: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-800' },
+                detail: "Mide la respuesta ante noticias falsas, reconocimiento de 'deepfakes', evaluación de titulares sospechosos y entendimiento general de sesgos de publicación."
+            },
+            {
+                title: "Uso ético y efectivo", icon: "shield-check",
+                finding: "Es la dimensión con puntuaciones más altas en todos los grupos. Muestra una fuerte interiorización de normas básicas, siendo además muy sensible a la mejora a través de cursos de formación previa.",
+                scores: { pdi: 86.43, est: 82.70, ptgas: 85.76 },
+                theme: { base: 'emerald', light: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-emerald-800' },
+                detail: "Abarca el respeto intelectual a la autoría (uso de citas académicas), la protección de datos personales y la correcta gestión ante correos o archivos de origen dudoso."
+            },
+            {
+                title: "Conocimiento de medios", icon: "globe",
+                finding: "Saber estructural que está más afianzado en los colectivos profesionales e investigadores. En los estudiantes, se detectan mejores capacidades analíticas en las ramas de Ciencias Sociales frente a las de Ingenierías.",
+                scores: { pdi: 72.40, est: 66.10, ptgas: 70.90 },
+                theme: { base: 'purple', light: 'bg-purple-50', border: 'border-purple-200', text: 'text-purple-800' },
+                detail: "Implica entender lógicas de producción informativa, por qué los medios deciden publicar ciertas noticias y el impacto de los algoritmos de redes sociales en el consumo."
+            },
+            {
+                title: "Producción digital", icon: "monitor-play",
+                finding: "Es la variable de mayor dispersión. Existe una clara brecha entre perfiles académicos (PDI y Estudiantes) frente al PTGAS. Sin embargo, en el PTGAS la formación específica solventa drásticamente estas carencias.",
+                scores: { pdi: 75.90, est: 74.70, ptgas: 66.50 },
+                theme: { base: 'orange', light: 'bg-orange-50', border: 'border-orange-200', text: 'text-orange-800' },
+                detail: "Contempla habilidades activas: desde el uso fluido de herramientas colaborativas en la nube, hasta el dominio de software para creación y diseminación de contenido."
+            }
+        ];
+
+        function changeDimension(index, btnElement) {
+            // Actualizar Botones (estilos)
+            const buttons = document.querySelectorAll('.dim-btn');
+            buttons.forEach((btn, i) => {
+                const isSelected = i === index;
+                const dim = dimensionsData[i];
+                
+                // Reset Classes
+                btn.className = `dim-btn p-4 rounded-2xl flex items-center gap-4 text-left transition-all duration-300 ${isSelected ? dim.theme.light + ' ' + dim.theme.border + ' shadow-md border-2' : 'bg-white border-slate-200 border hover:bg-slate-100'}`;
+                
+                // Icon Wrapper
+                const iconWrapper = btn.querySelector('.icon-wrapper');
+                iconWrapper.className = `p-3 rounded-xl icon-wrapper ${isSelected ? 'bg-' + dim.theme.base + '-500 text-white' : 'bg-slate-100 text-slate-500'}`;
+                
+                // Text color
+                const title = btn.querySelector('.title-text');
+                title.className = `block font-bold title-text ${isSelected ? 'text-slate-900' : 'text-slate-700'}`;
+            });
+
+            // Actualizar Contenedor
+            const data = dimensionsData[index];
+            const container = document.getElementById('dimension-detail-container');
+            
+            container.innerHTML = `
+                <div class="fade-in flex flex-col h-full">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="p-4 rounded-2xl text-white bg-${data.theme.base}-500">
+                            <i data-lucide="${data.icon}" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl md:text-3xl font-extrabold text-slate-900">${data.title}</h3>
+                        </div>
+                    </div>
+                    
+                    <p class="text-slate-600 text-base md:text-lg mb-8 pb-8 border-b border-slate-100 leading-relaxed">
+                        ${data.finding}
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-10 md:gap-12 flex-grow">
+                        <!-- Gráficos -->
+                        <div class="space-y-6">
+                            <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5 text-indigo-500"></i> Comparativa
+                            </h4>
+                            
+                            <div class="space-y-5 relative">
+                                <div class="absolute left-[30%] top-0 bottom-0 border-l border-dashed border-slate-200 z-0"></div>
+                                <div class="absolute left-[60%] top-0 bottom-0 border-l border-dashed border-slate-200 z-0"></div>
+                                <div class="absolute left-[90%] top-0 bottom-0 border-l border-dashed border-slate-200 z-0"></div>
+
+                                <div class="relative z-10">
+                                    <div class="flex justify-between text-sm mb-1.5">
+                                        <span class="font-semibold text-slate-700">PDI</span>
+                                        <span class="font-black text-slate-900">${data.scores.pdi}</span>
+                                    </div>
+                                    <div class="h-4 w-full bg-slate-100 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-1000 bg-${data.theme.base}-500" style="width: ${data.scores.pdi}%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="relative z-10">
+                                    <div class="flex justify-between text-sm mb-1.5">
+                                        <span class="font-semibold text-slate-700">Estudiantes</span>
+                                        <span class="font-black text-slate-900">${data.scores.est}</span>
+                                    </div>
+                                    <div class="h-4 w-full bg-slate-100 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-1000 opacity-80 bg-${data.theme.base}-500" style="width: ${data.scores.est}%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="relative z-10">
+                                    <div class="flex justify-between text-sm mb-1.5">
+                                        <span class="font-semibold text-slate-700">PTGAS</span>
+                                        <span class="font-black text-slate-900">${data.scores.ptgas}</span>
+                                    </div>
+                                    <div class="h-4 w-full bg-slate-100 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-1000 opacity-60 bg-${data.theme.base}-500" style="width: ${data.scores.ptgas}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notas Académicas -->
+                        <div class="p-5 md:p-6 rounded-2xl border ${data.theme.light} ${data.theme.border} flex flex-col justify-center">
+                            <h4 class="font-bold mb-4 flex items-center gap-2 ${data.theme.text}">
+                                <i data-lucide="book-marked" class="w-5 h-5"></i> Notas del estudio
+                            </h4>
+                            <p class="text-sm leading-relaxed ${data.theme.text} opacity-90">
+                                ${data.detail}
+                            </p>
+                            
+                            <div class="mt-4 pt-4 border-t border-black/5">
+                                <ul class="text-xs md:text-sm space-y-2 text-slate-700">
+                                    <li class="flex gap-2">
+                                        <strong class="opacity-80">Edad:</strong>
+                                        <span class="opacity-90">Impacto casi nulo, salvo leves correlaciones aisladas.</span>
+                                    </li>
+                                    <li class="flex gap-2">
+                                        <strong class="opacity-80">Sexo:</strong>
+                                        <span class="opacity-90">Diferencias poco consistentes estadísticamente.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons(); // Reactivate icons on newly injected HTML
+        }
+        
+        // Inicializar la primera dimensión
+        changeDimension(0, document.querySelector('.dim-btn'));
+
+
+        // --- 7. Acordeones de Conclusiones ---
+        const conclusionesData = [
+            {
+                title: "1. Desmitificación de los nativos digitales",
+                content: "El acceso a la información fue la dimensión peor valorada. Usar intensivamente redes sociales no capacita automáticamente a los jóvenes para buscar en bases de datos académicas o contrastar fuentes de manera rigurosa."
+            },
+            {
+                title: "2. La urgencia de políticas institucionales transversales",
+                content: "La AMI no puede seguir siendo asumida tácitamente. Debe integrarse formalmente en los planes de estudio de grado y máster, así como en la capacitación permanente de todos los empleados universitarios."
+            },
+            {
+                title: "3. Enfoques quirúrgicos por colectivos",
+                content: "Las respuestas deben ser adaptadas: Los estudiantes necesitan fuerte refuerzo en lógicas mediáticas. El PDI requiere actualización técnica constante. El PTGAS exige apoyo intensivo en producción digital para cerrar brechas de software."
+            },
+            {
+                title: "4. Recuperar el rol histórico de la universidad",
+                content: "En la era de la posverdad, los 'deepfakes' y los algoritmos opacos, la alfabetización mediática es el nuevo civismo. Solo abordando estas carencias la universidad seguirá siendo el bastión primario del pensamiento crítico."
+            }
+        ];
+
+        const conclContainer = document.getElementById('conclusiones-accordion');
+        conclContainer.innerHTML = conclusionesData.map((item, idx) => `
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <button onclick="toggleConclusion(${idx}, this)" class="w-full px-5 md:px-8 py-5 md:py-6 flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition-colors text-left">
+                    <span class="font-bold text-base md:text-lg text-slate-800 pr-4">${item.title}</span>
+                    <div class="p-2 rounded-full bg-white text-slate-400 btn-circle transition-colors">
+                        <i data-lucide="chevron-down" class="w-5 h-5 concl-icon transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div class="concl-content overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0">
+                    <div class="px-5 md:px-8 pb-5 md:pb-6 text-slate-600 text-sm md:text-base leading-relaxed pt-2">
+                        ${item.content}
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        lucide.createIcons();
+
+        function toggleConclusion(index, btnElement) {
+            const allItems = conclContainer.querySelectorAll('.bg-slate-50');
+            allItems.forEach((item, i) => {
+                const content = item.querySelector('.concl-content');
+                const icon = item.querySelector('.concl-icon');
+                const circle = item.querySelector('.btn-circle');
+                
+                if (i === index) {
+                    if(content.classList.contains('max-h-0')) {
+                        // Abrir
+                        content.classList.replace('max-h-0', 'max-h-64');
+                        content.classList.replace('opacity-0', 'opacity-100');
+                        icon.classList.add('rotate-180');
+                        circle.classList.replace('bg-white', 'bg-indigo-100');
+                        circle.classList.replace('text-slate-400', 'text-indigo-600');
+                    } else {
+                        // Cerrar
+                        content.classList.replace('max-h-64', 'max-h-0');
+                        content.classList.replace('opacity-100', 'opacity-0');
+                        icon.classList.remove('rotate-180');
+                        circle.classList.replace('bg-indigo-100', 'bg-white');
+                        circle.classList.replace('text-indigo-600', 'text-slate-400');
+                    }
+                } else {
+                    // Cerrar los demás
+                    content.classList.replace('max-h-64', 'max-h-0');
+                    content.classList.replace('opacity-100', 'opacity-0');
+                    icon.classList.remove('rotate-180');
+                    circle.classList.replace('bg-indigo-100', 'bg-white');
+                    circle.classList.replace('text-indigo-600', 'text-slate-400');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
